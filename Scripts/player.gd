@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var gravity : float = 500
 @export var jump_force : float = 200
 
+@export var health : int = 3
+
 var move_input: float
 
 @onready var sprite: Sprite2D = $Sprite
@@ -41,3 +43,15 @@ func manage_animation ():
 	else:
 		animation.play("idle")
 	
+func take_damage(amount: int):
+	health -= amount
+	
+	if health <= 0:
+		call_deferred("game_over")
+		#wait until game is over a frame later so no more bugs or reloading the entire scene
+func game_over ():
+	get_tree().change_scene_to_file("res://Scenes/level_1.tscn")
+
+func increase_score (amount : int):
+	Playerstats.score += amount
+	print(Playerstats.score)

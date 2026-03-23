@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=4 uid="uid://ds75lvm8eqf4l"]
+[gd_scene load_steps=7 format=4 uid="uid://ds75lvm8eqf4l"]
 
 [ext_resource type="Texture2D" uid="uid://dhtvwtc1oohln" path="res://Sprites/Backgrounds/backgroundForest.png" id="1_xfk5q"]
 [ext_resource type="TileSet" uid="uid://bphy4st8ym4ie" path="res://Sprites/Tiles/new_tile_set.tres" id="2_7p6j4"]
 [ext_resource type="PackedScene" uid="uid://dv0g1jn3n7ini" path="res://Scenes/player.tscn" id="3_6444e"]
+[ext_resource type="PackedScene" uid="uid://u2b4k6a5qm08" path="res://Scenes/enemy.tscn" id="4_7p6j4"]
+[ext_resource type="PackedScene" uid="uid://bj2wjre1h6or3" path="res://Scenes/coin.tscn" id="5_6444e"]
+[ext_resource type="PackedScene" uid="uid://v4y3k3nglc6a" path="res://Scenes/end_flag.tscn" id="6_evi0p"]
 
 [node name="Main" type="Node2D"]
 
@@ -15,8 +18,73 @@ tile_map_data = PackedByteArray("AAD9/wAAAAABAAEAAAD+/wAAAAACAAEAAAD//wAAAAACAAE
 tile_set = ExtResource("2_7p6j4")
 
 [node name="Player" parent="." instance=ExtResource("3_6444e")]
-move_speed = 100.0
-accelerating = 50.0
-braking = 20.0
-gravity = 500.0
-jump_force = 200.0
+
+[node name="Coins" type="Node" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(40, -8)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(123, 10)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(144, 10)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(164, 10)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(297, -8)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(369, -8)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(423, -26)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(477, -8)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(499, -8)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(520, -8)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(603, -26)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(657, -44)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("5_6444e")]
+position = Vector2(765, -43)
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(90, 28)
+move_speed = 35.0
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(260, 45)
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(329, 20)
+move_direction = Vector2(0, -66)
+move_speed = 40.0
+
+[node name="Enemy4" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(450, 27)
+
+[node name="Enemy5" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(630, -1)
+move_direction = Vector2(0, -50)
+move_speed = 50.0
+
+[node name="Enemy6" parent="Enemies" instance=ExtResource("4_7p6j4")]
+position = Vector2(688, -11)
+
+[node name="EndFlag" parent="." instance=ExtResource("6_evi0p")]
+position = Vector2(-30, -10)
+scene_to_load = null

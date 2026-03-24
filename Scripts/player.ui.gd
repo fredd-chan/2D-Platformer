@@ -1,0 +1,24 @@
+extends CanvasLayer
+
+@onready var health_containter = $Healthcontainer
+var hearts : Array = []
+
+@onready var score_text : Label = $ScoreText
+
+@onready var player = get_parent()
+
+func _ready() -> void:
+	hearts = health_containter.get_children()
+	
+	player.OnUpdateHealth.connect(_update_hearts)
+	player.OnUpdateScore.connect(_update_score)
+	
+	_update_hearts(player.health)
+	_update_score(Playerstats.score)
+	
+func _update_hearts(health : int):
+	for i in len(hearts):
+		hearts[i].visible = i < health
+	
+func _update_score(score : int):
+	score_text.text = "Score: " + str(score)

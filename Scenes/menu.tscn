@@ -1,15 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://cw7lp67vp5x13"]
+[gd_scene load_steps=8 format=3 uid="uid://cw7lp67vp5x13"]
 
-[ext_resource type="Texture2D" uid="uid://dhtvwtc1oohln" path="res://Sprites/Backgrounds/backgroundForest.png" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://ckm20ddnrw0kc" path="res://Scripts/menu.gd" id="1_xhh6f"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_xhh6f"]
-font_size = 50
-font_color = Color(0.8001497, 0.12388507, 0.33432004, 1)
-outline_size = 5
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 5
-shadow_color = Color(0, 0, 0, 1)
+[ext_resource type="Texture2D" uid="uid://b4ufiety7pxhg" path="res://Sprites/Backgrounds/sparkling-star-pixel-art-sparkling-pixel-set-sparkling-pixel-set-bright-vector.png" id="2_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://8auesrunrxuc" path="res://Sprites/Titles/Lost-Edges-Title.png" id="3_cayip"]
+[ext_resource type="Texture2D" uid="uid://skg3wailsati" path="res://Sprites/Titles/Play-Button-LE.png" id="4_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://do8e1fpnre45x" path="res://Sprites/Titles/Play-Button-Hover-LE.png" id="5_jsrd8"]
+[ext_resource type="Texture2D" uid="uid://b7him4pqvtpob" path="res://Sprites/Titles/Quit-LE.png" id="6_jsrd8"]
+[ext_resource type="Texture2D" uid="uid://dtome0yor66pj" path="res://Sprites/Titles/Quit-Hover-LE.png" id="7_wbdvm"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -22,60 +19,43 @@ script = ExtResource("1_xhh6f")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
-offset_top = -213.0
-offset_right = 1196.0
-offset_bottom = 983.0
-texture = ExtResource("1_1rerr")
-expand_mode = 4
+offset_top = -88.0
+offset_right = 1191.0
+offset_bottom = 892.0
+texture = ExtResource("2_xhh6f")
 
-[node name="Title" type="Label" parent="."]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -503.0
-offset_top = -221.0
-offset_right = 503.0
-offset_bottom = -80.0
+offset_left = -144.0
+offset_top = 128.0
+offset_right = 176.0
+offset_bottom = 308.0
 grow_horizontal = 2
-grow_vertical = 2
-text = "The obby of Fred
-"
-label_settings = SubResource("LabelSettings_xhh6f")
-horizontal_alignment = 1
-vertical_alignment = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_cayip")
 
-[node name="PlayButton" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -82.0
-offset_top = -62.0
-offset_right = 82.5
-offset_bottom = -4.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Play"
+[node name="PlayButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 196.0
+offset_right = 392.0
+offset_bottom = 376.0
+texture_normal = ExtResource("4_wwsa2")
+texture_hover = ExtResource("5_jsrd8")
 
-[node name="QuitButton" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -82.0
-offset_top = 24.0
-offset_right = 82.5
-offset_bottom = 81.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Quit"
+[node name="QuitButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 355.0
+offset_right = 384.0
+offset_bottom = 526.0
+texture_normal = ExtResource("6_jsrd8")
+texture_hover = ExtResource("7_wbdvm")
 
+[connection signal="mouse_entered" from="PlayButton" to="." method="_on_play_button_mouse_entered"]
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="QuitButton" to="." method="_on_quit_button_mouse_entered"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
